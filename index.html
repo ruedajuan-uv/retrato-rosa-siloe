@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Cómo se fabrica una oportunidad en la ladera de Cali? | Retrato Sociológico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --ink: #1e1c1a;
+      --muted: #5e5750;
+      --accent: #a63d2f;
+      --accent-soft: #f5ebe8;
+      --border: #e4ddd3;
+      --max-w: 760px;
+      --wide-w: 1020px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Reading progress bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* Top Navigation */
+    header.site-nav {
+      position: sticky;
+      top: 0;
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 900;
+    }
+
+    .nav-inner {
+      max-width: var(--wide-w);
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .nav-brand {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: var(--wide-w);
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem 2rem;
+      text-align: center;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.1rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.25rem;
+    }
+
+    h1.article-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--ink);
+      max-width: 880px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .deck {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      font-style: italic;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto 2rem;
+      line-height: 1.6;
+    }
+
+    .meta-bar {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .meta-bar span strong {
+      color: var(--ink);
+    }
+
+    /* Figures & Media */
+    figure.media-wide {
+      max-width: var(--wide-w);
+      margin: 2rem auto 2.8rem;
+      padding: 0 1.25rem;
+    }
+
+    figure.media-wide img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(30, 28, 26, 0.08);
+    }
+
+    figure.media-article {
+      margin: 2.5rem -1rem;
+    }
+
+    @media (max-width: 820px) {
+      figure.media-article {
+        margin: 2.25rem 0;
+      }
+    }
+
+    figure.media-article img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(30, 28, 26, 0.07);
+    }
+
+    figcaption {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-top: 0.7rem;
+      padding-left: 0.75rem;
+      border-left: 2px solid var(--accent);
+    }
+
+    /* Responsive Video Embed */
+    .video-block {
+      margin: 2.5rem auto;
+      max-width: var(--wide-w);
+    }
+
+    .video-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #111;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Main Article Body */
+    main.article-body {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem 4rem;
+    }
+
+    main.article-body p {
+      font-size: 1.12rem;
+      margin-bottom: 1.45rem;
+      text-align: left;
+    }
+
+    /* Drop cap on opening paragraph */
+    .drop-cap::first-letter {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 3.9rem;
+      font-weight: 700;
+      float: left;
+      line-height: 0.82;
+      padding-right: 0.55rem;
+      padding-top: 0.15rem;
+      color: var(--accent);
+    }
+
+    /* Section Headings */
+    h2.section-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.55rem, 2.8vw, 2rem);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 3.2rem 0 1.1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      line-height: 1.25;
+    }
+
+    h2.section-heading .section-num {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Pull Quotes */
+    blockquote.pull-quote {
+      margin: 2.4rem 0;
+      padding: 1.4rem 1.75rem;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.18rem, 2.2vw, 1.42rem);
+      font-style: italic;
+      line-height: 1.52;
+      color: var(--ink);
+    }
+
+    blockquote.pull-quote cite {
+      display: block;
+      margin-top: 0.75rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    /* Synthesis Bullet List */
+    ul.editorial-list {
+      margin: 1.2rem 0 1.8rem 1.4rem;
+      font-size: 1.08rem;
+    }
+
+    ul.editorial-list li {
+      margin-bottom: 0.8rem;
+      padding-left: 0.25rem;
+    }
+
+    /* Analytical Tensions Cards */
+    .tensions-grid {
+      display: grid;
+      gap: 1.15rem;
+      margin: 1.8rem 0 2.5rem;
+    }
+
+    .tension-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 1.35rem 1.5rem;
+      box-shadow: 0 4px 14px rgba(30, 28, 26, 0.04);
+    }
+
+    .tension-card h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .tension-card p {
+      font-size: 0.99rem !important;
+      line-height: 1.68;
+      margin-bottom: 0 !important;
+      color: #36322e;
+    }
+
+    /* References Section */
+    section.references {
+      margin-top: 3.2rem;
+      padding: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    section.references h2 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section.references p {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #3d3834;
+      padding-left: 1.8rem;
+      text-indent: -1.8rem;
+      margin-bottom: 0.85rem;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: #1e1c1a;
+      color: #d8d1c7;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+    }
+
+    footer.site-footer strong {
+      color: #ffffff;
+    }
+
+    footer.site-footer p + p {
+      margin-top: 0.4rem;
+      color: #a49c91;
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="#inicio" class="nav-brand">Retrato Sociológico · Siloé</a>
+      <nav class="nav-links" aria-label="Secciones del reportaje">
+        <a href="#inicio">Inicio</a>
+        <a href="#individuacion">Individuación</a>
+        <a href="#subjetivacion">Subjetivación</a>
+        <a href="#agencia">Agencia</a>
+        <a href="#tensiones">Tensiones</a>
+        <a href="#referencias">Referencias</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="inicio" class="hero">
+    <span class="kicker">Crónica &amp; Análisis Sociológico · Comuna 20, Cali</span>
+    <h1 class="article-title">¿Cómo se fabrica una oportunidad en la ladera de Cali?</h1>
+    <p class="deck">
+      La trayectoria de Rosa Angélica Martínez en el barrio Siloé: un análisis situado sobre los soportes de individuación, la sujeción melancólica y la agencia popular.
+    </p>
+    <div class="meta-bar">
+      <span><strong>Asignatura:</strong> Individuación, Subjetivación y Agencia</span>
+      <span><strong>Territorio:</strong> Barrio Siloé, Comuna 20, Santiago de Cali</span>
+      <span><strong>Programa:</strong> En la Buena · Fundación SIDOC</span>
+    </div>
+  </section>
+
+  <!-- Foto 1 (Portada) -->
+  <figure class="media-wide">
+    <img src="IMG_7215.JPG.jpeg" alt="Rosa Angélica Martínez durante un encuentro del programa En la Buena en Cali" />
+    <figcaption>Rosa Angélica Martínez durante su participación en un encuentro del programa <em>En la Buena</em> en Santiago de Cali.</figcaption>
+  </figure>
+
+  <main class="article-body">
+    <p class="drop-cap">
+      En un andén empinado del barrio Siloé, en la Comuna 20 de Santiago de Cali, el día de Rosa Angélica Martínez no comienza con grandes discursos sobre el desarrollo social, sino acomodando sus cosas en un carrito que le dio su padrastro y encendiendo a “Lalo”, que no es una persona, pero tampoco es un objeto cualquiera: es el premio que ganó tras preparar muestras de sus productos y presentar un pitch de negocio en el concurso <em>Tu negocio ganador</em>, dentro del programa <em>En la Buena</em> de la Alcaldía de Cali y la metodología <em>Forjar Oportunidades</em> de la Fundación SIDOC.
+    </p>
+
+    <blockquote class="pull-quote">
+      “Mi vida cambió del 8% al 100 después de que llegué al programa La Buena... Este horno pues tiene mucho significado para mí, tiene un valor sentimental porque me hace ver que a veces uno está perdido, pero hay quien lo escucha uno y pues le da oportunidades a uno”.
+      <cite>— Rosa Angélica Martínez</cite>
+    </blockquote>
+
+    <!-- Vídeo de Rosa (YouTube) -->
+    <div class="video-block">
+      <div class="video-label">Testimonio audiovisual · ROSA_VF</div>
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/vdAKVDz_AEg"
+          title="Testimonio de Rosa Angélica Martínez - Siloé, Cali"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <figcaption>Entrevista y testimonio de Rosa Angélica Martínez en el barrio Siloé, Cali. Programa <em>En la Buena</em> / Fundación SIDOC.</figcaption>
+    </div>
+
+    <p>
+      Rosa es una mujer de 31 años que toda su vida ha vivido en el barrio Siloé de la Comuna 20 de Cali, madre tras un embarazo adolescente, marcada por la ausencia paterna, el deterioro de su salud mental y el consumo problemático de sustancias psicoactivas (SPA). Su caso permite observar cómo lo social se adhiere a la piel y a la biografía de un sujeto. Lejos de ser una historia de superación individual, su vida refleja el modo en que las barreras estructurales de la pobreza urbana chocan con dispositivos institucionales de subjetivación y estrategias populares de agencia.
+    </p>
+
+    <p>
+      Su historia transcurre en Siloé, un territorio de ladera históricamente atravesado por la segregación socioespacial, la informalidad económica y las violencias urbanas. Su punto de partida está definido por la escasez de capital, la precariedad de los ingresos y las barreras estructurales de la desigualdad urbana. En el plano simbólico y emocional, Rosa cargaba con un acumulado de heridas psíquicas, estigmas asociados al consumo y afectos paralizantes.
+    </p>
+
+    <blockquote class="pull-quote">
+      “Hubieron cosas que me lastimaron mucho... dejé el dolor y dejé el resentimiento, el odio”.
+      <cite>— Rosa Angélica Martínez</cite>
+    </blockquote>
+
+    <p>
+      En un momento bastante complejo de su vida a nivel individual y familiar Rosa, por recomendación de una vecina, recibió la invitación a participar en el programa <em>En la Buena</em> de la Alcaldía de Santiago de Cali. En ese programa conoció la metodología de “Forjar Oportunidades” de la Fundación SIDOC, donde a partir de un acompañamiento psicosocial y una transformación de proyectos de vida logró introducir una nueva red de reconocimiento profesional y afectivo que la interpela y le permite reconstruir sus lazos familiares y comunitarios, como también empezar a generar ingresos propios en el marco de la legalidad.
+    </p>
+
+    <h2 id="individuacion" class="section-heading">
+      <span class="section-num">01 · Individuación y soportes</span>
+      De “individuo por defecto” a una nueva red de interdependencias
+    </h2>
+
+    <p>
+      En la segunda modernidad, el individualismo institucional traslada a las personas la responsabilidad de resolver biográficamente crisis que tienen origen estructural. Como señalan Danilo Martuccelli y François de Singly (2012), en este escenario los sujetos “deben buscar soluciones biográficas a las contradicciones sistémicas” (p. 33), de modo que quien carece de respaldos materiales o colectivos corre el riesgo de convertirse en “el individuo por defecto, desprovisto de soportes (tanto de recursos objetivos como de protecciones colectivas) para asumir su independencia social y económica” (p. 33). Al mismo tiempo, la articulación entre igualdad formal y singularidad exige condiciones materiales previas: “El individuo solo puede convertirse en una persona (individualismo personal) si y solamente si tiene las condiciones objetivas y no ha sufrido discriminación (individualismo abstracto)” (p. 21).
+    </p>
+
+    <p>
+      Por su parte, Norbert Elias (1990) advierte que el individuo nunca es un “cajón cerrado en sí mismo” (p. 52), sino un ser que requiere “un modelado socio-genético de las funciones psíquicas” dentro de una red de interdependencias (p. 53). Y Georg Simmel (2002) recuerda que “el conflicto entre la sociedad y el individuo continúa en el individuo mismo como lucha entre las partes de su carácter”, pues la estructura exige una función parcial mientras el sujeto “quiere desplegar la totalidad de sus capacidades” (p. 104).
+    </p>
+
+    <p>
+      Durante el programa Rosa logró comprender que el embarazo adolescente, la ausencia paterna y la caída en el consumo de SPA no fueron malas decisiones aisladas, sino la expresión biográfica de contradicciones sistémicas vividas sin soportes. Sin respaldo institucional, Rosa encarnaba la figura del “individuo por defecto”, librada a sus propias fuerzas en un entorno hostil. Su paso por <em>En la Buena</em> y la metodología <em>Forjar Oportunidades</em> no la aísla como una heroína autosuficiente; por el contrario, la inserta en una nueva red de interdependencias que reconfigura su autodirección psíquica y le provee las condiciones objetivas mínimas para pasar de la mera supervivencia a la afirmación de su singularidad.
+    </p>
+
+    <!-- Foto N°2 de Rosa -->
+    <figure class="media-article">
+      <img src="IMG_7214.JPG.jpeg" alt="Panel Local Jóvenes protagonistas del cambio en materia de seguridad del programa En la buena" />
+      <figcaption>Panel Local “Jóvenes protagonistas del cambio en materia de seguridad”, espacio de reconocimiento institucional y comunitario del programa <em>En la Buena</em> junto a la Fundación SIDOC.</figcaption>
+    </figure>
+
+    <h2 id="subjetivacion" class="section-heading">
+      <span class="section-num">02 · Subjetivación</span>
+      Sujeción melancólica y tecnologías del yo
+    </h2>
+
+    <p>
+      La subjetivación designa el doble proceso mediante el cual un sujeto es producido por normas y dispositivos de poder, pero también se vuelve sobre sí mismo para transformarse. Judith Butler (2001) plantea que la sujeción es paradójica: “El poder que opera en el sometimiento se manifiesta, por tanto, en dos modalidades temporales... como algo que es siempre anterior al sujeto... como efecto voluntario del sujeto” (p. 25). Cuando las pérdidas, violencias o duelos no encuentran reconocimiento social ni lenguaje para ser elaborados, emerge la melancolía, que paraliza la acción: “la melancolía es el límite al sentido de <em>pouvoir</em> del sujeto, a su sentido de lo que puede lograr y, en ese sentido, a su poder. La melancolía disocia al sujeto, marcando un límite a lo que puede abarcar” (p. 35).
+    </p>
+
+    <p>
+      Durante su etapa de deterioro de salud mental y consumo problemático de SPA, Rosa habitaba una forma de sujeción melancólica: el dolor por las violencias sufridas y las pérdidas no elaboradas se volvía hacia adentro como autocensura y estancamiento. Al ingresar al acompañamiento psicosocial de <em>En la Buena</em>, aunque existen tecnologías de poder institucionales que encauzan su conducta hacia la legalidad y la empleabilidad, Rosa activa tecnologías del yo con ayuda del equipo profesional.
+    </p>
+
+    <h2 id="agencia" class="section-heading">
+      <span class="section-num">03 · Agencia</span>
+      Temple popular y apropiación de la norma
+    </h2>
+
+    <p>
+      Un último concepto para terminar de comprender mejor la situación de Rosa es la Agencia, que no consiste en actuar desde un “afuera” puro del poder, sino en la capacidad de apropiarse de las condiciones que forman al sujeto para redirigirlas. En palabras de Judith Butler (2001): “Cuando las condiciones de la subordinación hacen posible la asunción del poder, el poder que se asume permanece ligado a ellas, pero de manera ambivalente; de hecho, el poder asumido puede mantener y al mismo tiempo resistir la subordinación” (p. 24), de modo que “el acto de apropiación puede conllevar una modificación tal que el poder asumido o apropiado acabe actuando en contra del poder que hizo posible esa asunción” (p. 23).
+    </p>
+
+    <p>
+      Desde una sociología situada en América Latina, Kathya Araujo y Danilo Martuccelli (2015) describen la agencia de los sectores populares mediante la noción de <em>individualidad popular</em>, sostenida en el temple y la habilidad práctica: “Frente a la profunda inconsistencia de las posiciones sociales, frente a todos los embates cotidianos de la vida social es preciso encontrar en sí mismo la fuerza necesaria para sobreponerse a ellos” (p. 93). Asimismo, distinguen la mera suerte del mérito de la agencia: “para poder aprovechar la oportunidad se requiere además otra cosa que la mera suerte. Hay que tener genio. Habilidad. La suerte es la suerte pero hacer uso de la oportunidad es un mérito” (p. 97).
+    </p>
+
+    <!-- Foto N°3 de Rosa -->
+    <figure class="media-article">
+      <img src="IMG_7213.JPG.jpeg" alt="Rosa Angélica Martínez interviniendo con micrófono durante el panel local" />
+      <figcaption>Rosa Angélica Martínez compartiendo su testimonio en el panel local. La apropiación de la palabra pública y de las herramientas del programa como práctica concreta de agencia.</figcaption>
+    </figure>
+
+    <p>
+      Rosa no es una receptora pasiva de asistencia estatal. Su agencia se despliega cuando articula el temple popular (“luchar todos los días”) por sus hijos y su madre, la consistencia de carácter descrita por Araujo y Martuccelli con las herramientas del programa. Al aceptar el lenguaje institucional del pitch, se apropia de una norma externa y la traduce en recurso propio: lleva sus muestras, compite, gana el horno “Lalo” y transforma el carrito de su padrastro y el andén de Siloé en un espacio de autonomía económica dentro de la legalidad.
+    </p>
+
+    <h2 id="tensiones" class="section-heading">
+      <span class="section-num">04 · Cierre crítico</span>
+      Dimensiones co-constitutivas y tensiones abiertas
+    </h2>
+
+    <p>
+      En la trayectoria de Rosa, individuación, subjetivación y agencia no operan como etapas aisladas, sino como dimensiones co-constitutivas:
+    </p>
+
+    <ul class="editorial-list">
+      <li>Sin el proceso de subjetivación (dejar atrás el odio y activar el cuidado de sí mediante el acompañamiento psicosocial), no habría sido posible sostener el esfuerzo cotidiano de la agencia económica.</li>
+      <li>A su vez, esa transformación subjetiva y esa agencia dependen directamente de los soportes de individuación provistos por la red de interdependencias (el equipo de <em>En la Buena</em>, la Fundación SIDOC, su padrastro y sus hijos).</li>
+    </ul>
+
+    <p>
+      Sin embargo, una lectura sociológica rigurosa evita convertir este caso en una moraleja de éxito individual y deja abiertas tres tensiones analíticas:
+    </p>
+
+    <div class="tensions-grid">
+      <article class="tension-card">
+        <h3>1. La fragilidad de los soportes tras el egreso</h3>
+        <p>Si el acceso a la condición de individuo autónomo depende de soportes objetivos y redes protectoras, queda abierta la pregunta de qué ocurre cuando finaliza el acompañamiento temporal del programa <em>En la Buena</em> frente a las desigualdades estructurales persistentes de la Comuna 20.</p>
+      </article>
+      <article class="tension-card">
+        <h3>2. Emprendimiento como solución biográfica a problemas sistémicos</h3>
+        <p>El tránsito hacia la legalidad mediante el microemprendimiento (“tu negocio ganador”) habilita la agencia de Rosa, pero también reproduce el mandato contemporáneo del hiperactor: la exigencia de que mujeres en situación de pobreza resuelvan individualmente, vía competencia y mérito en el mercado informal o semi-formal, déficits históricos de empleo digno y protección social.</p>
+      </article>
+      <article class="tension-card">
+        <h3>3. Dicotomía entre emancipación y normalización</h3>
+        <p>Como advierte Butler (2001) y Foucault (2000), la formación del sujeto mediante dispositivos institucionales siempre combina habilitación y sujeción. La transformación de Rosa logra estabilizar su salud mental y su economía familiar, pero no altera por sí sola la estructura de segregación urbana que produjo su vulnerabilidad inicial en Siloé.</p>
+      </article>
+    </div>
+
+    <section id="referencias" class="references">
+      <h2>Referencias</h2>
+      <p>Araujo, K., y Martuccelli, D. (2015). Las individualidades populares. Análisis de sectores urbanos en Chile. <em>Latin American Research Review</em>, 50(2), 86–106.</p>
+      <p>Butler, J. (2001). <em>Mecanismos psíquicos del poder. Teorías sobre la sujeción</em> (J. Cruz, Trad.). Ediciones Cátedra.</p>
+      <p>Elias, N. (1990). Cap. 1: La sociedad de los individuos. En <em>La sociedad de los individuos: Ensayos</em> (pp. 11–84). Ediciones Península.</p>
+      <p>Foucault, M. (2000). <em>Tecnologías del yo y otros textos afines</em> (M. Allendesalazar, Trad.). Editorial Paidós.</p>
+      <p>Martuccelli, D., y De Singly, F. (2012). Cap. 1: Hacia una sociología del individuo. En <em>Las sociologías del individuo</em> (pp. 15–35). LOM Ediciones.</p>
+      <p>Simmel, G. (2002). Cap. IV: El individuo y la sociedad en las concepciones de la vida de los siglos XVIII y XIX (Ejemplo de sociología filosófica). En <em>Cuestiones fundamentales de sociología</em> (pp. 103–139). Editorial Gedisa.</p>
+      <p>Testimonio audiovisual: ROSA_VF.mp4 [Transcripción de entrevista a Rosa Angélica Martínez, barrio Siloé, Cali, Programa “En la Buena” / Fundación SIDOC]. Disponible en: <a href="https://youtu.be/vdAKVDz_AEg" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">https://youtu.be/vdAKVDz_AEg</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>¿Cómo se fabrica una oportunidad en la ladera de Cali?</strong> · Trabajo final</p>
+    <p>Asignatura: Individuación, Subjetivación y Agencia · Santiago de Cali, Colombia</p>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      document.getElementById('progress-bar').style.width = progress + '%';
+    });
+  </script>
+</body>
+</html>
